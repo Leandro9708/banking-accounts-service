@@ -50,7 +50,7 @@ public class GlobalExceptionHandler {
         var response = buildResponse(
                 HttpStatus.BAD_REQUEST,
                 "VALIDATION_ERROR",
-                "Validation failed for one or more fields",
+                "Validación fallida para uno o más campos",
                 request,
                 errors
         );
@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpServletRequest request) {
-        String message = "Invalid request body. Please check field types, formats and values.";
+        String message = "Cuerpo de solicitud inválido. Verifique tipos, formatos y valores de los campos.";
         Throwable cause = ex.getCause();
         if (cause != null && cause.getMessage() != null && !cause.getMessage().isBlank()) {
             message = cause.getMessage();
@@ -70,7 +70,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErrorResponse> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
-        String message = String.format("Invalid value '%s' for parameter '%s'. Expected type: %s",
+        String message = String.format("Valor inválido '%s' para el parámetro '%s'. Tipo esperado: %s",
                 ex.getValue(), ex.getName(),
                 ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "unknown");
         var response = buildResponse(HttpStatus.BAD_REQUEST, "INVALID_ARGUMENT", message, request, null);
@@ -88,7 +88,7 @@ public class GlobalExceptionHandler {
         var response = buildResponse(
                 HttpStatus.CONFLICT,
                 "REFERENCE_INTEGRITY",
-                "Cannot delete resource: it has associated records",
+                "No se puede eliminar el recurso: tiene registros asociados",
                 request,
                 null
         );
@@ -100,7 +100,7 @@ public class GlobalExceptionHandler {
         var response = buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "INTERNAL_ERROR",
-                "An unexpected error occurred",
+                "Ocurrió un error inesperado",
                 request,
                 null
         );

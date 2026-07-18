@@ -4,7 +4,7 @@ public class DuplicateResourceException extends BusinessException {
 
     public DuplicateResourceException(String resource, String field, String value) {
         super("DUPLICATE_RESOURCE",
-                "%s already exists with %s: %s".formatted(resource, field, value));
+                "%s ya existe con %s: %s".formatted(resource, field, value));
     }
 
 }

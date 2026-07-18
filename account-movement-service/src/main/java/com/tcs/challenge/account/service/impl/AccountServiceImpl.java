@@ -26,7 +26,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public AccountResponseDTO create(AccountRequestDTO request) {
         if (accountRepository.existsByAccountNumber(request.getAccountNumber())) {
-            throw new DuplicateResourceException("Account", "accountNumber", request.getAccountNumber());
+            throw new DuplicateResourceException("Cuenta", "número de cuenta", request.getAccountNumber());
         }
 
         clientServiceClient.validateClientExists(request.getClientId());
@@ -40,11 +40,11 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public AccountResponseDTO update(String accountNumber, AccountRequestDTO request) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(() -> new ResourceNotFoundException("Account", "accountNumber", accountNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", accountNumber));
 
         if (!account.getAccountNumber().equals(request.getAccountNumber())
                 && accountRepository.existsByAccountNumber(request.getAccountNumber())) {
-            throw new DuplicateResourceException("Account", "accountNumber", request.getAccountNumber());
+            throw new DuplicateResourceException("Cuenta", "número de cuenta", request.getAccountNumber());
         }
 
         account.setAccountType(request.getAccountType());
@@ -60,7 +60,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional
     public void delete(String accountNumber) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(() -> new ResourceNotFoundException("Account", "accountNumber", accountNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", accountNumber));
         accountRepository.delete(account);
     }
 
@@ -68,7 +68,7 @@ public class AccountServiceImpl implements AccountService {
     @Transactional(readOnly = true)
     public AccountResponseDTO findByAccountNumber(String accountNumber) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(() -> new ResourceNotFoundException("Account", "accountNumber", accountNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", accountNumber));
         return AccountMapper.toResponseDTO(account);
     }
 

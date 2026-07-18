@@ -35,7 +35,7 @@ public class ClientServiceImpl implements ClientService {
     @Transactional
     public ClientResponseDTO create(ClientRequestDTO request) {
         if (clientRepository.existsByIdentification(request.getIdentification())) {
-            throw new DuplicateResourceException("Client", "identification", request.getIdentification());
+            throw new DuplicateResourceException("Cliente", "identificación", request.getIdentification());
         }
 
         Client client = ClientMapper.toEntity(request);
@@ -57,11 +57,11 @@ public class ClientServiceImpl implements ClientService {
     @Transactional
     public ClientResponseDTO update(String clientId, ClientRequestDTO request) {
         Client client = clientRepository.findByClientId(clientId)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", "clientId", clientId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente", "ID de cliente", clientId));
 
         if (!client.getIdentification().equals(request.getIdentification())
                 && clientRepository.existsByIdentification(request.getIdentification())) {
-            throw new DuplicateResourceException("Client", "identification", request.getIdentification());
+            throw new DuplicateResourceException("Cliente", "identificación", request.getIdentification());
         }
 
         client.setName(request.getName());
@@ -87,7 +87,7 @@ public class ClientServiceImpl implements ClientService {
     @Transactional
     public void delete(String clientId) {
         Client client = clientRepository.findByClientId(clientId)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", "clientId", clientId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente", "ID de cliente", clientId));
 
         if (accountServiceClient.hasActiveAccounts(clientId)) {
             throw new ClientHasActiveAccountsException(clientId);
@@ -106,7 +106,7 @@ public class ClientServiceImpl implements ClientService {
     @Transactional(readOnly = true)
     public ClientResponseDTO findByClientId(String clientId) {
         Client client = clientRepository.findByClientId(clientId)
-                .orElseThrow(() -> new ResourceNotFoundException("Client", "clientId", clientId));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente", "ID de cliente", clientId));
         return ClientMapper.toResponseDTO(client);
     }
 

@@ -18,34 +18,34 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ClientRequestDTO {
 
-    @NotBlank(message = "name is required")
+    @NotBlank(message = "nombre es requerido")
     @Size(max = 100)
     private String name;
 
-    @NotNull(message = "gender is required")
+    @NotNull(message = "género es requerido")
     private Gender gender;
 
-    @NotNull(message = "age is required")
-    @Min(value = 0, message = "age must be between 0 and 150")
-    @Max(value = 150, message = "age must be between 0 and 150")
+    @NotNull(message = "edad es requerida")
+    @Min(value = 0, message = "la edad debe estar entre 0 y 150")
+    @Max(value = 150, message = "la edad debe estar entre 0 y 150")
     private Integer age;
 
-    @NotBlank(message = "identification is required")
-    @Pattern(regexp = "\\d{7,20}", message = "identification must contain only digits (7-20 characters)")
+    @NotBlank(message = "identificación es requerida")
+    @Pattern(regexp = "\\d{7,20}", message = "la identificación debe contener solo dígitos (7-20 caracteres)")
     private String identification;
 
     @Size(max = 200)
     private String address;
 
-    @Pattern(regexp = "\\d{7,20}", message = "phone must contain only digits (7-20 characters)")
+    @Pattern(regexp = "\\d{7,20}", message = "el teléfono debe contener solo dígitos (7-20 caracteres)")
     @Size(max = 20)
     private String phone;
 
-    @NotBlank(message = "password is required")
+    @NotBlank(message = "contraseña es requerida")
     @Size(max = 100)
     private String password;
 
-    @NotNull(message = "status is required")
+    @NotNull(message = "estado es requerido")
     private Boolean status;
 
 }

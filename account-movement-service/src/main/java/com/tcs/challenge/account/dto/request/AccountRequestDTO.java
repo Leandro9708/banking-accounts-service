@@ -18,22 +18,22 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class AccountRequestDTO {
 
-    @NotBlank(message = "accountNumber is required")
+    @NotBlank(message = "número de cuenta es requerido")
     @Size(max = 20)
     private String accountNumber;
 
-    @NotNull(message = "accountType is required")
+    @NotNull(message = "tipo de cuenta es requerido")
     private AccountType accountType;
 
-    @NotNull(message = "initialBalance is required")
-    @PositiveOrZero(message = "initialBalance must be zero or positive")
-    @DecimalMax(value = "999999999.99", message = "initialBalance must not exceed 999999999.99")
+    @NotNull(message = "saldo inicial es requerido")
+    @PositiveOrZero(message = "el saldo inicial debe ser cero o positivo")
+    @DecimalMax(value = "999999999.99", message = "el saldo inicial no debe exceder 999999999.99")
     private BigDecimal initialBalance;
 
-    @NotNull(message = "status is required")
+    @NotNull(message = "estado es requerido")
     private Boolean status;
 
-    @NotBlank(message = "clientId is required")
+    @NotBlank(message = "cliente es requerido")
     @Size(max = 20)
     private String clientId;
 

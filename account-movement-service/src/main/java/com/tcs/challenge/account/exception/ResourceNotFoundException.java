@@ -4,7 +4,7 @@ public class ResourceNotFoundException extends BusinessException {
 
     public ResourceNotFoundException(String resource, String field, String value) {
         super("RESOURCE_NOT_FOUND",
-                "%s not found with %s: %s".formatted(resource, field, value));
+                "%s no encontrado con %s: %s".formatted(resource, field, value));
     }
 
 }

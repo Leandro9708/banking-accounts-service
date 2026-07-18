@@ -3,6 +3,7 @@ package com.tcs.challenge.account.service.impl;
 import com.tcs.challenge.account.dto.request.MovementRequestDTO;
 import com.tcs.challenge.account.dto.response.MovementResponseDTO;
 import com.tcs.challenge.account.dto.response.ReportResponseDTO;
+import com.tcs.challenge.account.exception.DuplicateResourceException;
 import com.tcs.challenge.account.exception.InsufficientBalanceException;
 import com.tcs.challenge.account.exception.ResourceNotFoundException;
 import com.tcs.challenge.account.mapper.MovementMapper;
@@ -33,11 +34,11 @@ public class MovementServiceImpl implements MovementService {
     @Transactional
     public MovementResponseDTO create(MovementRequestDTO request) {
         if (request.getValue().compareTo(BigDecimal.ZERO) == 0) {
-            throw new IllegalArgumentException("Movement value must not be zero");
+            throw new IllegalArgumentException("El valor del movimiento no debe ser cero");
         }
 
         Account account = accountRepository.findByAccountNumber(request.getAccountNumber())
-                .orElseThrow(() -> new ResourceNotFoundException("Account", "accountNumber", request.getAccountNumber()));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", request.getAccountNumber()));
 
         MovementType type = request.getValue().compareTo(BigDecimal.ZERO) > 0
                 ? MovementType.DEPOSIT
@@ -65,9 +66,69 @@ public class MovementServiceImpl implements MovementService {
 
     @Override
     @Transactional(readOnly = true)
+    public MovementResponseDTO findById(Long id) {
+        Movement movement = movementRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movimiento", "ID", id.toString()));
+        return MovementMapper.toResponseDTO(movement);
+    }
+
+    @Override
+    @Transactional
+    public MovementResponseDTO update(Long id, MovementRequestDTO request) {
+        if (request.getValue().compareTo(BigDecimal.ZERO) == 0) {
+            throw new IllegalArgumentException("El valor del movimiento no debe ser cero");
+        }
+
+        Movement existing = movementRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movimiento", "ID", id.toString()));
+
+        Account account = accountRepository.findByAccountNumber(request.getAccountNumber())
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", request.getAccountNumber()));
+
+        BigDecimal oldValue = existing.getValue();
+        BigDecimal newValue = request.getValue();
+        BigDecimal balanceAdjustment = newValue.subtract(oldValue);
+
+        BigDecimal newBalance = account.getCurrentBalance().add(balanceAdjustment);
+        if (newBalance.compareTo(BigDecimal.ZERO) < 0) {
+            throw new InsufficientBalanceException(account.getAccountNumber());
+        }
+
+        MovementType type = newValue.compareTo(BigDecimal.ZERO) > 0
+                ? MovementType.DEPOSIT
+                : MovementType.WITHDRAWAL;
+
+        existing.setMovementType(type);
+        existing.setValue(newValue);
+        existing.setBalance(newBalance);
+        existing.setAccount(account);
+
+        account.setCurrentBalance(newBalance);
+        accountRepository.save(account);
+
+        existing = movementRepository.save(existing);
+        return MovementMapper.toResponseDTO(existing);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Movement movement = movementRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movimiento", "ID", id.toString()));
+
+        Account account = movement.getAccount();
+        BigDecimal reversedBalance = account.getCurrentBalance().subtract(movement.getValue());
+        account.setCurrentBalance(reversedBalance);
+        accountRepository.save(account);
+
+        movementRepository.delete(movement);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<MovementResponseDTO> findByAccountNumber(String accountNumber) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-                .orElseThrow(() -> new ResourceNotFoundException("Account", "accountNumber", accountNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Cuenta", "número de cuenta", accountNumber));
         return movementRepository.findByAccountIdOrderByDateDesc(account.getId()).stream()
                 .map(MovementMapper::toResponseDTO)
                 .toList();
@@ -95,7 +156,7 @@ public class MovementServiceImpl implements MovementService {
         List<Account> accounts = accountRepository.findByClientId(clientId);
 
         if (accounts.isEmpty()) {
-            throw new ResourceNotFoundException("Account", "clientId", clientId);
+            throw new ResourceNotFoundException("Cuenta", "ID de cliente", clientId);
         }
 
         List<ReportResponseDTO.AccountReport> accountReports = new ArrayList<>();

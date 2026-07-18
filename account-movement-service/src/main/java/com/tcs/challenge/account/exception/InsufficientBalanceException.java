@@ -4,7 +4,7 @@ public class InsufficientBalanceException extends BusinessException {
 
     public InsufficientBalanceException(String accountNumber) {
         super("INSUFFICIENT_BALANCE",
-                "Insufficient balance for account: %s".formatted(accountNumber));
+                "Saldo no disponible para la cuenta: %s".formatted(accountNumber));
     }
 
 }

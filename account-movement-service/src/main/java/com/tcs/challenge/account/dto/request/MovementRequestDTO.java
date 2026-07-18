@@ -17,13 +17,13 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class MovementRequestDTO {
 
-    @NotBlank(message = "accountNumber is required")
+    @NotBlank(message = "número de cuenta es requerido")
     @Size(max = 20)
     private String accountNumber;
 
-    @NotNull(message = "value is required")
-    @DecimalMin(value = "-999999999.99", message = "value must be between -999999999.99 and 999999999.99")
-    @DecimalMax(value = "999999999.99", message = "value must be between -999999999.99 and 999999999.99")
+    @NotNull(message = "valor es requerido")
+    @DecimalMin(value = "-999999999.99", message = "el valor debe estar entre -999999999.99 y 999999999.99")
+    @DecimalMax(value = "999999999.99", message = "el valor debe estar entre -999999999.99 y 999999999.99")
     private BigDecimal value;
 
 }

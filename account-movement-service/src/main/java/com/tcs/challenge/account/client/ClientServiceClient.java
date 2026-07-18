@@ -27,7 +27,7 @@ public class ClientServiceClient {
                     .retrieve()
                     .toBodilessEntity();
         } catch (HttpClientErrorException.NotFound e) {
-            throw new ResourceNotFoundException("Client", "clientId", clientId);
+            throw new ResourceNotFoundException("Cliente", "ID de cliente", clientId);
         } catch (Exception e) {
             log.warn("Could not validate client {} with client service: {}", clientId, e.getMessage());
         }

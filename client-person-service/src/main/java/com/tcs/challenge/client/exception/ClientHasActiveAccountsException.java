@@ -4,6 +4,6 @@ public class ClientHasActiveAccountsException extends BusinessException {
 
     public ClientHasActiveAccountsException(String clientId) {
         super("CLIENT_HAS_ACTIVE_ACCOUNTS",
-                "Cannot delete client %s because it has active accounts. Delete or deactivate all accounts first.".formatted(clientId));
+                "No se puede eliminar el cliente %s porque tiene cuentas activas. Elimine o desactive todas las cuentas primero.".formatted(clientId));
     }
 }

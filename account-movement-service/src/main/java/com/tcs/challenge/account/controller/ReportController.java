@@ -36,7 +36,7 @@ public class ReportController {
         String[] parts = fecha.split(DATE_RANGE_SEPARATOR);
         if (parts.length != 2) {
             throw new IllegalArgumentException(
-                    "Invalid date range format. Expected: dd/MM/yyyy,dd/MM/yyyy but got: " + fecha);
+                    "Formato de rango de fechas inválido. Se esperaba: dd/MM/yyyy,dd/MM/yyyy pero se recibió: " + fecha);
         }
         return List.of(
                 LocalDate.parse(parts[0].trim(), DATE_FORMATTER),

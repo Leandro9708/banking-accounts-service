@@ -11,6 +11,12 @@ public interface MovementService {
 
     MovementResponseDTO create(MovementRequestDTO request);
 
+    MovementResponseDTO findById(Long id);
+
+    MovementResponseDTO update(Long id, MovementRequestDTO request);
+
+    void delete(Long id);
+
     List<MovementResponseDTO> findByAccountNumber(String accountNumber);
 
     List<MovementResponseDTO> findAll();
