@@ -300,6 +300,42 @@
           }
         },
         {
+          "name": "Get Movement by ID (use ID from List)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/movimientos/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Movement - Change value to -200 (ID 1)",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8082/api/movimientos/1",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"478758\",\"value\":-200}"
+            }
+          }
+        },
+        {
+          "name": "Delete Movement - 585545's movement (check ID from List)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/api/movimientos/5",
+            "header": []
+          }
+        },
+        {
+          "name": "List Movements by Account",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/movimientos?accountNumber=478758",
+            "header": []
+          }
+        },
+        {
           "name": "Report - Marianela Montalvo",
           "request": {
             "method": "GET",
