@@ -1,0 +1,313 @@
+{
+  "info": {
+    "name": "Banking Accounts API",
+    "description": "Collection for testing the Banking Accounts microservices.\n\nClient-Person Service: http://localhost:8081/api\nAccount-Movement Service: http://localhost:8082/api\n\nRun requests in order: the collection uses Postman variables to chain auto-generated clientIds between requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "CLIENT_ID_JOSE",
+      "value": "(run Create Client - Jose Lema first)"
+    },
+    {
+      "key": "CLIENT_ID_MARIANELA",
+      "value": "(run Create Client - Marianela Montalvo first)"
+    },
+    {
+      "key": "CLIENT_ID_JUAN",
+      "value": "(run Create Client - Juan Osorio first)"
+    }
+  ],
+  "item": [
+    {
+      "name": "Client-Person Service",
+      "item": [
+        {
+          "name": "Create Client - Jose Lema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = JSON.parse(responseBody);",
+                  "pm.collectionVariables.set(\"CLIENT_ID_JOSE\", jsonData.clientId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8081/api/clientes",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Jose Lema\",\"gender\":\"MALE\",\"age\":30,\"identification\":\"1234567890\",\"address\":\"Otavalo sn y principal\",\"phone\":\"098254785\",\"password\":\"1234\",\"status\":true}"
+            }
+          }
+        },
+        {
+          "name": "Create Client - Marianela Montalvo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = JSON.parse(responseBody);",
+                  "pm.collectionVariables.set(\"CLIENT_ID_MARIANELA\", jsonData.clientId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8081/api/clientes",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Marianela Montalvo\",\"gender\":\"FEMALE\",\"age\":28,\"identification\":\"0987654321\",\"address\":\"Amazonas y NNUU\",\"phone\":\"097548965\",\"password\":\"5678\",\"status\":true}"
+            }
+          }
+        },
+        {
+          "name": "Create Client - Juan Osorio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = JSON.parse(responseBody);",
+                  "pm.collectionVariables.set(\"CLIENT_ID_JUAN\", jsonData.clientId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8081/api/clientes",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Juan Osorio\",\"gender\":\"MALE\",\"age\":35,\"identification\":\"1122334455\",\"address\":\"13 junio y Equinoccial\",\"phone\":\"098874587\",\"password\":\"1245\",\"status\":true}"
+            }
+          }
+        },
+        {
+          "name": "Get Client by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/clientes/{{CLIENT_ID_JOSE}}",
+            "header": []
+          }
+        },
+        {
+          "name": "List All Clients",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/clientes",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8081/api/clientes/{{CLIENT_ID_JUAN}}",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Juan Osorio Updated\",\"gender\":\"MALE\",\"age\":36,\"identification\":\"1122334455\",\"address\":\"13 junio y Equinoccial Updated\",\"phone\":\"099999999\",\"password\":\"newpass\",\"status\":false}"
+            }
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/api/clientes/{{CLIENT_ID_JUAN}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account-Movement Service",
+      "item": [
+        {
+          "name": "Create Account - 478758 (Jose Lema)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"478758\",\"accountType\":\"SAVINGS\",\"initialBalance\":2000,\"status\":true,\"clientId\":\"{{CLIENT_ID_JOSE}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - 225487 (Marianela)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"225487\",\"accountType\":\"CHECKING\",\"initialBalance\":100,\"status\":true,\"clientId\":\"{{CLIENT_ID_MARIANELA}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - 495878 (Juan) (expected 400 - Juan was deleted)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"495878\",\"accountType\":\"SAVINGS\",\"initialBalance\":0,\"status\":true,\"clientId\":\"{{CLIENT_ID_JUAN}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - 496825 (Marianela)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"496825\",\"accountType\":\"SAVINGS\",\"initialBalance\":540,\"status\":true,\"clientId\":\"{{CLIENT_ID_MARIANELA}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Create Account - 585545 (Jose Lema - Checking)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"585545\",\"accountType\":\"CHECKING\",\"initialBalance\":1000,\"status\":true,\"clientId\":\"{{CLIENT_ID_JOSE}}\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Account by Number",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/cuentas/478758",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Account - 478758",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8082/api/cuentas/478758",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"478758\",\"accountType\":\"SAVINGS\",\"initialBalance\":2000,\"status\":false,\"clientId\":\"{{CLIENT_ID_JOSE}}\"}"
+            }
+          }
+        },
+        {
+          "name": "List All Accounts",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/cuentas",
+            "header": []
+          }
+        },
+        {
+          "name": "Delete Account - 585545",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/api/cuentas/585545",
+            "header": []
+          }
+        },
+        {
+          "name": "Movement - Withdrawal 575 (478758)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"478758\",\"value\":-575}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Deposit 600 (225487)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"225487\",\"value\":600}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Deposit 150 (225487)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"225487\",\"value\":150}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Withdrawal 540 (496825)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"496825\",\"value\":-540}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Insufficient Balance (expect 400)",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountNumber\":\"478758\",\"value\":-2000}"
+            }
+          }
+        },
+        {
+          "name": "List All Movements",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/movimientos",
+            "header": []
+          }
+        },
+        {
+          "name": "Report - Marianela Montalvo",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/reportes?cliente={{CLIENT_ID_MARIANELA}}&fecha=01/01/2022,31/12/2026",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}

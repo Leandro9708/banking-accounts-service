@@ -1,0 +1,16 @@
+package com.tcs.challenge.client.repository;
+
+import com.tcs.challenge.client.model.Person;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface PersonRepository extends JpaRepository<Person, Long> {
+
+    Optional<Person> findByIdentification(String identification);
+
+    boolean existsByIdentification(String identification);
+
+}

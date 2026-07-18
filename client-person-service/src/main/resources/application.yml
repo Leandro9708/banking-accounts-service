@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: client-person-service
+
+  datasource:
+    url: ${DB_URL_CLIENT:jdbc:postgresql://localhost:5432/banking_client_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      idle-timeout: ${DB_POOL_IDLE_TIMEOUT:300000}
+      connection-timeout: ${DB_POOL_CONN_TIMEOUT:20000}
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${JPA_SHOW_SQL:true}
+    properties:
+      hibernate:
+        format_sql: ${JPA_FORMAT_SQL:true}
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+server:
+  port: ${SERVER_PORT_CLIENT:8081}
+
+app:
+  rabbitmq:
+    enabled: ${APP_RABBITMQ_ENABLED:false}
+  account-service:
+    url: ${ACCOUNT_SERVICE_URL:http://localhost:8082/api/cuentas}
+
+logging:
+  level:
+    root: ${LOG_ROOT_LEVEL:INFO}
+    com.tcs.challenge: ${LOG_APP_LEVEL:DEBUG}
