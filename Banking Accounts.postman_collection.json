@@ -160,7 +160,7 @@
           }
         },
         {
-          "name": "Create Account - 495878 (Juan) (expected 400 - Juan was deleted)",
+          "name": "Create Account - 495878 (Juan) (expected 404 - Juan was deleted)",
           "request": {
             "method": "POST",
             "url": "http://localhost:8082/api/cuentas",
